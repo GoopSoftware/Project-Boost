@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://do7kblyfpul6n"
+path="res://.godot/imported/SFX - Death Explosion.ogg-d5578eb3460f3c66e2f6f571695682bd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/SFX - Death Explosion.ogg"
+dest_files=["res://.godot/imported/SFX - Death Explosion.ogg-d5578eb3460f3c66e2f6f571695682bd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

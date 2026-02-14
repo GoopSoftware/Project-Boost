@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4o18bw6be166"]
+
+[ext_resource type="Script" uid="uid://25k77xfv33iy" path="res://scripts/LandingPad.gd" id="1_63yuc"]
+[ext_resource type="PackedScene" uid="uid://c00id5rko43wn" path="res://scenes/player.tscn" id="2_e1bud"]
+[ext_resource type="PackedScene" uid="uid://dhiavpohi51cl" path="res://scenes/background.tscn" id="3_tl75g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6olni"]
+albedo_color = Color(0.105882, 0.239216, 0.615686, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8wji4"]
+albedo_color = Color(0.235294, 0.521569, 0.819608, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm1t0"]
+albedo_color = Color(0.356863, 0.803922, 0.278431, 1)
+
+[node name="Level" type="Node3D"]
+
+[node name="Roof" type="CSGBox3D" parent="." groups=["Floor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.556, 9.23499, 0)
+use_collision = true
+size = Vector3(30, 8, 5)
+material = SubResource("StandardMaterial3D_6olni")
+
+[node name="LaunchPad" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.71821, 0.232883, 0.144432)
+use_collision = true
+size = Vector3(2, 0.4, 2)
+material = SubResource("StandardMaterial3D_8wji4")
+
+[node name="LandingPad" type="CSGBox3D" parent="." groups=["Goal"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.48553, 0.2, 0)
+use_collision = true
+size = Vector3(2, 0.4, 2)
+material = SubResource("StandardMaterial3D_cm1t0")
+script = ExtResource("1_63yuc")
+file_path = "res://scenes/level4.tscn"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 9.3)
+
+[node name="Player" parent="." instance=ExtResource("2_e1bud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.71821, 1.44361, 0.144432)
+
+[node name="Floor2" parent="." instance=ExtResource("3_tl75g")]
+material = SubResource("StandardMaterial3D_6olni")
